@@ -1,5 +1,4 @@
 import { NavLink,useNavigate } from 'react-router';
-import {motion} from 'framer-motion'
 import './Header.css'
 export default function Header() {
   const navigate=useNavigate()
@@ -25,10 +24,13 @@ export default function Header() {
             Search
           </button>
         </div>
-        <NavLink to="/login" className="hover:underline p-2">
+        <NavLink to="/booking" className="hover:underline p-2">
+          My Booking
+        </NavLink>
+        <NavLink to="/login" className="hover:scale-110 p-2 bg-gray-700 rounded-md w-20 text-center">
           Login
         </NavLink>
-        <NavLink to="/signup" className="hover:underline p-2">
+        <NavLink to="/signup" className="hover:scale-110 p-2  bg-gray-700 rounded-md w-20 text-center">
           Sign Up
         </NavLink>
       </div>
