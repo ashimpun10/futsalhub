@@ -12,7 +12,7 @@ export default function SignUp(): ReactElement {
     e.preventDefault();
     try {
       const response = await axios.post(
-        "http://localhost:3000/signup",
+        "http://localhost:3000/signup/",
         formData,
       );
       console.log(response.data);
