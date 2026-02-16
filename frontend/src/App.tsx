@@ -1,9 +1,11 @@
 
 
 import Header from './components/Header'
-import './App.css'
 import { Route, Routes } from 'react-router'
 import HomePage from './pages/Home/HomePage'
+import SignUp from './pages/SignUp/SignUp'
+
+import './App.css'
 
 function App() {
 
@@ -13,6 +15,7 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<HomePage />} />  
+        <Route path="/signup" element={<SignUp />} />
       </Routes>
       
     </>
