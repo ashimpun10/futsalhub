@@ -1,10 +1,29 @@
 import express from "express";
+import pg from "pg";
+import dotenv from "dotenv";
 
 const router = express.Router();
+dotenv.config();
+const db=new pg.Pool({
+  user : process.env.DB_USER,
+  host : process.env.DB_HOST,
+  database : 'futsalhub',
+  password : process.env.DB_PASSWORD,
+  port : Number(process.env.DB_PORT),
+  idleTimeoutMillis: 30000,
+})
 
-router.post("/", (req, res) => {
+router.post("/", async(req, res) => {
   const { username, email, password } = req.body
-  res.status(200).send(`User registered successfully ${username}`);
+  try{
+   const result= await db.query("INSERT INTO users (username,email,password) VALUES ($1,$2,$3) RETURNING *", [username,email,password])
+   res.status(201).json({message: "User registered successfully", user: result.rows[0]})
+  console.log("User registered successfully")
+  }catch(error){
+    res.status(500).json({message: "Error registering user username already taken", error: error.message})
+  }
+
 });
+
 
 export default router;

@@ -16,8 +16,12 @@ export default function SignUp(): ReactElement {
         formData,
       );
       console.log(response.data);
-    } catch (error) {
-      console.error(error);
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error)) {
+        alert( error.response?.data.message);
+      } else {
+        console.log("Unexpected error:", error);
+      }
     }
   };
 
