@@ -1,13 +1,19 @@
-import type { ReactElement } from "react";
+import { useNavigate } from "react-router";
 import { useState } from "react";
+import type { ReactElement } from "react";
 import axios from "axios";
+import showPasswordIcon from "../../assets/images/icons/show.png";
+import hidePasswordIcon from "../../assets/images/icons/hide.png";
 
 export default function SignUp(): ReactElement {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     username: "",
     email: "",
     password: "",
   });
+  const [isShowPassword, setShowPassword] = useState(false);
+
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
@@ -15,10 +21,11 @@ export default function SignUp(): ReactElement {
         "http://localhost:3000/signup/",
         formData,
       );
+      navigate("/");
       console.log(response.data);
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
-        alert( error.response?.data.message);
+        alert(error.response?.data.message);
       } else {
         console.log("Unexpected error:", error);
       }
@@ -26,7 +33,7 @@ export default function SignUp(): ReactElement {
   };
 
   return (
-    <div>
+    <>
       <form
         className="max-w-md mx-auto mt-10 p-6 rounded-lg shadow-md bg-gray-400 "
         onSubmit={handleSubmit}
@@ -49,15 +56,30 @@ export default function SignUp(): ReactElement {
             setFormData({ ...formData, email: e.target.value });
           }}
         />
-        <input
-          type="password"
-          placeholder="Password"
-          className="w-full mb-4 p-2 bg-white rounded"
-          required
-          onChange={(e) => {
-            setFormData({ ...formData, password: e.target.value });
-          }}
-        />
+        <div className="flex ">
+          <input
+            type={isShowPassword ? "text" : "password"}
+            placeholder="Password"
+            className="w-full mb-4 p-2 bg-white rounded rounded-r-none"
+            required
+            onChange={(e) => {
+              setFormData({ ...formData, password: e.target.value });
+            }}
+          />
+          <button
+            type="button"
+            className="rounded rounded-l-none bg-gray-300 mb-4 py-2 px-4"
+            onClick={() => {
+              setShowPassword(!isShowPassword);
+            }}
+          >
+            <img
+              src={isShowPassword ? showPasswordIcon : hidePasswordIcon}
+              alt="Show Password"
+              className="w-4 h-4"
+            />
+          </button>
+        </div>
         <button
           type="submit"
           className="w-full bg-blue-500 text-white py-2 rounded active:scale-90"
@@ -65,6 +87,6 @@ export default function SignUp(): ReactElement {
           Sign Up
         </button>
       </form>
-    </div>
+    </>
   );
 }

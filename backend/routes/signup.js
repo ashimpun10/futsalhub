@@ -1,6 +1,7 @@
 import express from "express";
 import pg from "pg";
 import dotenv from "dotenv";
+import bcrypt from "bcryptjs";
 
 const router = express.Router();
 dotenv.config();
@@ -15,13 +16,17 @@ const db=new pg.Pool({
 
 router.post("/", async(req, res) => {
   const { username, email, password } = req.body
+  
+
   try{
-   const result= await db.query("INSERT INTO users (username,email,password) VALUES ($1,$2,$3) RETURNING *", [username,email,password])
+   const hashedPassword = await bcrypt.hash(password, 10);
+   const result= await db.query("INSERT INTO users (username,email,password) VALUES ($1,$2,$3) RETURNING *", [username,email,hashedPassword])
    res.status(201).json({message: "User registered successfully", user: result.rows[0]})
   console.log("User registered successfully")
   }catch(error){
-    res.status(500).json({message: "Error registering user username already taken", error: error.message})
+    res.status(500).json({message: "Error registering user", error: error.message})
   }
+
 
 });
 
