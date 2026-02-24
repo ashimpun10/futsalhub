@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { ReactElement } from "react";
 import axios from "axios";
 import showPasswordIcon from "../../assets/images/icons/show.png";
@@ -13,6 +13,14 @@ export default function SignUp(): ReactElement {
     password: "",
   });
   const [isShowPassword, setShowPassword] = useState(false);
+  const [suggestion, setSuggestion] = useState("");
+
+  // Update username field with suggestion when it changes
+  useEffect(() => {
+    if (suggestion) {
+      setFormData({ ...formData, username: suggestion });
+    }
+  }, [suggestion]);
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -25,7 +33,7 @@ export default function SignUp(): ReactElement {
       console.log(response.data);
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
-        alert(error.response?.data.message);
+        setSuggestion(error.response?.data.suggestion || "");
       } else {
         console.log("Unexpected error:", error);
       }
@@ -42,11 +50,19 @@ export default function SignUp(): ReactElement {
           type="text"
           placeholder="Username"
           className="w-full mb-4 p-2  bg-white rounded"
+          value={suggestion ? suggestion : formData.username}
           required
           onChange={(e) => {
             setFormData({ ...formData, username: e.target.value });
+            setSuggestion("");
           }}
         />
+        {suggestion && (
+          <p className="text-red-500 mb-4 font-semibold text-lg">
+            Username is already taken! Try {suggestion}
+          </p>
+        )}
+
         <input
           type="email"
           placeholder="Email"
