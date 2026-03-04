@@ -33,6 +33,7 @@ export default function Header() {
         <NavLink to="/signup" className="hover:scale-110 p-2  bg-gray-700 rounded-md w-20 text-center">
           Sign Up
         </NavLink>
+
       </div>
     </>
   );

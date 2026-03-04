@@ -1,29 +1,20 @@
-import express from "express";
-import pg from "pg";
 import dotenv from "dotenv";
 import bcrypt from "bcryptjs";
+import db from "../config/db.js";
 
-const router = express.Router();
 dotenv.config();
-const db = new pg.Pool({
-  user: process.env.DB_USER,
-  host: process.env.DB_HOST,
-  database: "futsalhub",
-  password: process.env.DB_PASSWORD,
-  port: Number(process.env.DB_PORT),
-  idleTimeoutMillis: 30000,
-});
-
-router.post("/", async (req, res) => {
+export const signupUser = async (req, res) => {
   const { username, email, password } = req.body;
-  
+
   const existingUser = await db.query(
     "SELECT * FROM users WHERE username = $1",
     [username],
   );
   if (existingUser.rows.length > 0) {
     const suggestion = username + Math.floor(Math.random() * 1000);
-    return res.status(400).json({ message: "Username already exists", suggestion:suggestion });
+    return res
+      .status(400)
+      .json({ message: "Username already exists", suggestion: suggestion });
   } else {
     try {
       const hashedPassword = await bcrypt.hash(password, 10);
@@ -31,12 +22,10 @@ router.post("/", async (req, res) => {
         "INSERT INTO users (username,email,password) VALUES ($1,$2,$3) RETURNING *",
         [username, email, hashedPassword],
       );
-      res
-        .status(201)
-        .json({
-          message: "User registered successfully",
-          user: result.rows[0],
-        });
+      res.status(201).json({
+        message: "User registered successfully",
+        user: result.rows[0],
+      });
       console.log("User registered successfully");
     } catch (error) {
       res
@@ -44,6 +33,4 @@ router.post("/", async (req, res) => {
         .json({ message: "Error registering user", error: error.message });
     }
   }
-});
-
-export default router;
+};

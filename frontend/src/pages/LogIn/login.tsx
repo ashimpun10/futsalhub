@@ -12,7 +12,8 @@ export default function Login(): ReactElement {
     e.preventDefault();
     try {
         const res=await axios.post("http://localhost:3000/login/",{
-            formData
+           username: formData.username,
+           password: formData.password
         });
         console.log(res.data);
     }catch (error) {
