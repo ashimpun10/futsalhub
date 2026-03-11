@@ -1,9 +1,10 @@
 import dotenv from "dotenv";
 import bcrypt from "bcryptjs";
-import db from "../config/db.js";
+import db from "../config/db";
+import { Request, Response } from "express";
 
 dotenv.config();
-export const signupUser = async (req, res) => {
+export const signupUser = async (req: Request, res: Response) => {
   const { username, email, password } = req.body;
 
   const existingUser = await db.query(
@@ -27,10 +28,11 @@ export const signupUser = async (req, res) => {
         user: result.rows[0],
       });
       console.log("User registered successfully");
-    } catch (error) {
-      res
-        .status(500)
-        .json({ message: "Error registering user", error: error.message });
+    } catch (err) {
+      if (err instanceof Error) {
+        console.error("Error registering user:", err.message);
+        res.status(500).json({ message: "Internal server error" });
+      }
     }
   }
 };

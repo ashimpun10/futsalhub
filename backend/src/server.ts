@@ -3,12 +3,12 @@ import cors from "cors";
 import dotenv from "dotenv";
 import session from "express-session";
 import passport from "passport";
-import { Strategy as LocalStrategy } from "passport-local";
 
-import Authenticate from "./middlewares/authenticateuser.js";
-import passportConfigure from "./config/passportConfig.js";
-import signupRouter from "./routes/signuprouter.js";
-import loginRouter from "./routes/loginrouter.js";
+import Authenticate from "./middlewares/authenticateuser";
+import passportConfigure from "./config/passportConfig";
+import signupRouter from "./routes/signuprouter";
+import loginRouter from "./routes/loginrouter";
+import logoutRouter from "./routes/logoutrouter";
 
 dotenv.config();
 
@@ -31,26 +31,31 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 app.use(
   session({
-    secret: process.env.SESSION_SECRET,
+    secret: process.env.SESSION_SECRET!,
     resave: false,
     saveUninitialized: false,
-    cookie: { maxAge: 3600000 },
+    cookie: {
+      maxAge: 360000000,
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+    },
   }),
 );
 app.use(passport.initialize());
 app.use(passport.session());
 passportConfigure();
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-
 app.use(express.static("public"));
 
 app.use("/signup", signupRouter);
 app.use("/login", loginRouter);
+app.use("/logout", logoutRouter);
 
 app.use((err, req, res, next) => {
   res.status(err.status || 500).json({ message: err.message });
