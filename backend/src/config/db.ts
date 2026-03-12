@@ -1,5 +1,6 @@
 import pg from "pg";
 import dotenv from "dotenv";
+import { Sequelize } from "sequelize";
 dotenv.config();
 
 const db = new pg.Pool({
@@ -10,4 +11,16 @@ const db = new pg.Pool({
   port: Number(process.env.DB_PORT),
   idleTimeoutMillis: 30000,
 });
-export default db;
+
+
+const sequelize = new Sequelize("futsalhub", process.env.DB_USER, process.env.DB_PASSWORD, {
+  host: process.env.DB_HOST,
+  dialect: "postgres",
+  pool: {
+    max: 10,
+    min: 2,
+    idle: 20000,
+    acquire: 30000
+  }
+});
+export { sequelize,db };
