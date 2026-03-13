@@ -9,6 +9,7 @@ import passportConfigure from "./config/passportConfig";
 import signupRouter from "./routes/signuprouter";
 import loginRouter from "./routes/loginrouter";
 import logoutRouter from "./routes/logoutrouter";
+import authRouter from "./routes/authrouter";
 
 dotenv.config();
 
@@ -56,6 +57,7 @@ app.use(express.static("public"));
 app.use("/signup", signupRouter);
 app.use("/login", loginRouter);
 app.use("/logout", logoutRouter);
+app.use("/logincheck", authRouter);
 
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
   console.error(err.message);
