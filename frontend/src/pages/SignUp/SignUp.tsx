@@ -1,9 +1,10 @@
 import { useNavigate } from "react-router";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import type { ReactElement } from "react";
 import axios from "axios";
 import showPasswordIcon from "../../assets/images/icons/show.png";
 import hidePasswordIcon from "../../assets/images/icons/hide.png";
+import { axiosClient } from "../../lib/api";
 
 export default function SignUp(): ReactElement {
   const navigate = useNavigate();
@@ -15,25 +16,17 @@ export default function SignUp(): ReactElement {
   const [isShowPassword, setShowPassword] = useState(false);
   const [suggestion, setSuggestion] = useState("");
 
-  // Update username field with suggestion when it changes
-  useEffect(() => {
-    if (suggestion) {
-      setFormData({ ...formData, username: suggestion });
-    }
-  }, [suggestion]);
-
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
-      const response = await axios.post(
-        "http://localhost:3000/signup/",
-        formData,
-      );
+      const response = await axiosClient.post("/signup/", formData);
       navigate("/");
       console.log(response.data);
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
-        setSuggestion(error.response?.data.suggestion || "");
+        const suggestionName = error.response?.data.suggestion || "";
+        setSuggestion(suggestionName);
+        setFormData((prev) => ({ ...prev, username: suggestionName }));
       } else {
         console.log("Unexpected error:", error);
       }
