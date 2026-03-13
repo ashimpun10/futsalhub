@@ -1,4 +1,4 @@
-import express from "express";
+import express, { Request, Response, NextFunction } from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import session from "express-session";
@@ -18,7 +18,7 @@ const PORT = process.env.PORT || 3000;
 const allowedOrigins = ["http://localhost:5173"];
 
 const corsOptions = {
-  origin: function (origin, callback) {
+  origin: function (origin, callback: (err: Error | null, allow?: boolean) => void) {
     if (!origin) return callback(null, true);
     if (allowedOrigins.includes(origin)) {
       callback(null, true);
@@ -40,7 +40,7 @@ app.use(
     resave: false,
     saveUninitialized: false,
     cookie: {
-      maxAge: 360000000,
+      maxAge: 172800, 
       httpOnly: true,
       secure: false,
       sameSite: "lax",
@@ -57,8 +57,9 @@ app.use("/signup", signupRouter);
 app.use("/login", loginRouter);
 app.use("/logout", logoutRouter);
 
-app.use((err, req, res, next) => {
-  res.status(err.status || 500).json({ message: err.message });
+app.use((err: any, req: Request, res: Response, next: NextFunction) => {
+  console.error(err.message);
+  res.status(500).json({ error: err.message });
 });
 
 app.listen(PORT, () => {
