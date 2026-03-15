@@ -3,6 +3,9 @@ import cors from "cors";
 import dotenv from "dotenv";
 import session from "express-session";
 import passport from "passport";
+import connectPgSimple from "connect-pg-simple";
+import{db} from "./config/db";
+
 
 import Authenticate from "./middlewares/authenticateuser";
 import passportConfigure from "./config/passportConfig";
@@ -16,10 +19,12 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+const PgSession = connectPgSimple(session);
+
 const allowedOrigins = ["http://localhost:5173"];
 
 const corsOptions = {
-  origin: function (origin, callback: (err: Error | null, allow?: boolean) => void) {
+  origin: function (origin:string|undefined, callback: (err: Error | null, allow?: boolean) => void) {
     if (!origin) return callback(null, true);
     if (allowedOrigins.includes(origin)) {
       callback(null, true);
@@ -35,13 +40,19 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+
+
 app.use(
   session({
+     store: new PgSession({
+      pool: db, // PostgreSQL connection pool
+      tableName: "user_sessions",
+    }),
     secret: process.env.SESSION_SECRET!,
     resave: false,
     saveUninitialized: false,
     cookie: {
-      maxAge: 172800, 
+      maxAge: 17280000, 
       httpOnly: true,
       secure: false,
       sameSite: "lax",
