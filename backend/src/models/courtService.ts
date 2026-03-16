@@ -4,7 +4,7 @@ import { CourtCreationAttributes as CourtInput } from "./courts";
 
 const CourtService = {
   getAllCourts: async () => {
-    return await courtModel.findAll();
+    return await courtModel.findAll({raw:true});
   },
   async findById(id: number) {
     return await courtModel.findByPk(id);

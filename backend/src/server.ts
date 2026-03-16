@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import session from "express-session";
 import passport from "passport";
 import connectPgSimple from "connect-pg-simple";
+import path from "path";
 import{db} from "./config/db";
 
 
@@ -13,6 +14,8 @@ import signupRouter from "./routes/signuprouter";
 import loginRouter from "./routes/loginrouter";
 import logoutRouter from "./routes/logoutrouter";
 import authRouter from "./routes/authrouter";
+import topRatedRouter from "./routes/courtsRouter";
+
 
 dotenv.config();
 
@@ -63,12 +66,13 @@ app.use(passport.initialize());
 app.use(passport.session());
 passportConfigure();
 
-app.use(express.static("public"));
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.use("/signup", signupRouter);
 app.use("/login", loginRouter);
 app.use("/logout", logoutRouter);
 app.use("/logincheck", authRouter);
+app.use("/courts", topRatedRouter);
 
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
   console.error(err.message);
