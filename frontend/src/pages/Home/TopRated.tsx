@@ -38,7 +38,7 @@ export default function TopRated(): ReactElement {
   return (
     <div className="p-5 flex flex-col">
       <h1 className="text-3xl font-bold mb-4">Top Rated Futsal Courts</h1>
-      <div className="grid grid-cols-1 p-5 md:grid-cols-4  gap-4">
+      <div className="grid grid-cols-1 p-5 md:grid-cols-3 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {topRatedCourts?.map((court: courtInterface) => (
           <div className=" rounded-lg shadow-md pb-3 relative mb-4" key={court.id} >
           <img

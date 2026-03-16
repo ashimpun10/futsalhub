@@ -1,6 +1,5 @@
 import type { ReactElement } from "react";
 import { useState } from "react";
-import { useNavigate } from "react-router";
 import { axiosClient } from "../../lib/api";
 
 interface LoginProps {
@@ -13,7 +12,7 @@ export default function Login({ onLogin }: LoginProps): ReactElement {
     password: "",
   });
   const [failed, setFailed] = useState(false);
-  const navigate = useNavigate();
+  
 
   const handleLogin = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -23,7 +22,6 @@ export default function Login({ onLogin }: LoginProps): ReactElement {
         password: formData.password,
       });
       console.log(res.data);
-      navigate("/");
       onLogin();
     } catch (error) {
       console.error("Login failed:", error);
