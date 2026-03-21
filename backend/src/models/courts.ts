@@ -16,7 +16,10 @@ interface CourtAttributes {
 }
 
 /* 2. Attributes that are optional during creation */
-interface CourtCreationAttributes extends Optional<CourtAttributes, "id" | "rating" | "image" | "book" | "created_at" | "updated_at"> {}
+interface CourtCreationAttributes extends Optional<
+  CourtAttributes,
+  "id" | "rating" | "image" | "book" | "created_at" | "updated_at"
+> {}
 
 /* 3. Model class */
 class Court
@@ -85,8 +88,10 @@ Court.init(
   {
     sequelize,
     tableName: "courts",
-    timestamps: false,
-  }
+    timestamps: true,
+    createdAt: "created_at",
+    updatedAt: "updated_at",
+  },
 );
 
 export default Court;

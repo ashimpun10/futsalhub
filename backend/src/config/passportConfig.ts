@@ -1,7 +1,7 @@
-import passport from "passport";
+import passport, { use } from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
 import bcrypt from "bcrypt";
-import {db} from "./db";
+import { userService } from "../models/userService";
 
 declare global {
   namespace Express {
@@ -18,11 +18,7 @@ export default function passportConfigure() {
   passport.use(
     new LocalStrategy(async (username, password, done) => {
       try {
-        const response = await db.query(
-          "SELECT * FROM users WHERE username = $1",
-          [username],
-        );
-        const user = response.rows[0];
+        const user = await userService.getUserByUsername(username);
         if (!user) {
           return done(null, false, { message: "Incorrect username." });
         } else {
@@ -39,14 +35,11 @@ export default function passportConfigure() {
     }),
   );
   passport.serializeUser((user, done) => done(null, user.id));
-  passport.deserializeUser((id, done) => {
-    const user = db.query(
-      "SELECT * FROM users WHERE id = $1",
-      [id],
-      (err, result) => {
-        if (err) return done(err, null);
-        done(null, result.rows[0]);
-      },
-    );
+  passport.deserializeUser(async (id, done) => {
+    const user = await userService.getUserById(id as number);
+
+    if (!user) return done(null, null);
+
+    done(null, user.toJSON());
   });
 }

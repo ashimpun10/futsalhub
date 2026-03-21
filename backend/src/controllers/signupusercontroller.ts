@@ -1,17 +1,16 @@
 import dotenv from "dotenv";
 import bcrypt from "bcryptjs";
-import {db} from "../config/db";
 import { Request, Response } from "express";
+import { userService } from "../models/userService";
+
+
 
 dotenv.config();
 export const signupUser = async (req: Request, res: Response) => {
   const { username, email, password } = req.body;
 
-  const existingUser = await db.query(
-    "SELECT * FROM users WHERE username = $1",
-    [username],
-  );
-  if (existingUser.rows.length > 0) {
+  const existingUser = await userService.getUserByUsername(username);
+  if (existingUser) {
     const suggestion = username + Math.floor(Math.random() * 1000);
     return res
       .status(400)
@@ -19,13 +18,17 @@ export const signupUser = async (req: Request, res: Response) => {
   } else {
     try {
       const hashedPassword = await bcrypt.hash(password, 10);
-      const result = await db.query(
-        "INSERT INTO users (username,email,password) VALUES ($1,$2,$3) RETURNING *",
-        [username, email, hashedPassword],
-      );
+      const newUser = {
+      username,
+      email,
+      password: hashedPassword, 
+    };
+
+      const result = await userService.createUser(newUser)
+      const { password: _, ...safeUser } = result.toJSON();
       res.status(201).json({
         message: "User registered successfully",
-        user: result.rows[0],
+        user: safeUser
       });
       console.log("User registered successfully");
     } catch (err) {
