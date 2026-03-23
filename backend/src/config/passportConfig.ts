@@ -1,4 +1,4 @@
-import passport, { use } from "passport";
+import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
 import bcrypt from "bcrypt";
 import { userService } from "../models/userService";
@@ -40,6 +40,6 @@ export default function passportConfigure() {
 
     if (!user) return done(null, null);
 
-    done(null, user.toJSON());
+    done(null, user);
   });
 }

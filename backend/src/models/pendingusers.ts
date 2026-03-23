@@ -51,13 +51,12 @@ PendingUser.init(
       allowNull: false,
     },
     otp: {
-      type: DataTypes.STRING(10),
+      type: DataTypes.STRING(500),
       allowNull: false,
     },
     expire: {
       type: DataTypes.DATE,
       allowNull: false,
-      defaultValue: DataTypes.NOW, // We'll handle +1 hour in code before creation if needed
     },
     attempts: {
       type: DataTypes.INTEGER,

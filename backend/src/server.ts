@@ -50,6 +50,7 @@ app.use(
      store: new PgSession({
       pool: db, // PostgreSQL connection pool
       tableName: "user_sessions",
+      ttl: 86400,
     }),
     secret: process.env.SESSION_SECRET!,
     resave: false,

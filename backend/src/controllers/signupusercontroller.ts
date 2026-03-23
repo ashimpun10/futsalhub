@@ -3,7 +3,9 @@ import bcrypt from "bcryptjs";
 import { Request, Response } from "express";
 import { userService } from "../models/userService";
 
-
+import PendingUserService from "../models/pendinguserService";
+import generateOtp from "../utils/otp";
+import mailer from "../utils/mailer";
 
 dotenv.config();
 export const signupUser = async (req: Request, res: Response) => {
@@ -18,17 +20,37 @@ export const signupUser = async (req: Request, res: Response) => {
   } else {
     try {
       const hashedPassword = await bcrypt.hash(password, 10);
+      const otp = generateOtp();
+      const hashedOtp = await bcrypt.hash(otp, 10);
       const newUser = {
-      username,
-      email,
-      password: hashedPassword, 
-    };
+        username,
+        email,
+        password: hashedPassword,
+        otp: hashedOtp,
+        expire: new Date(Date.now() + 60 * 60 * 1000),
+      };
 
-      const result = await userService.createUser(newUser)
+      const result = await PendingUserService.createPendingUser(newUser);
+      console.log("Pending user created:", result.toJSON());
       const { password: _, ...safeUser } = result.toJSON();
+
+      try {
+        await mailer.sendMail({
+          from: process.env.EMAIL_USER,
+          to: email,
+          subject: "Your OTP Code",
+          text: `Your OTP is ${otp} for completing your registration. It will expire in 1 hour.`,
+        });
+      } catch (err) {
+        console.error(
+          "Error sending OTP email:",
+          err instanceof Error ? err.message : err,
+        );
+      }
+
       res.status(201).json({
         message: "User registered successfully",
-        user: safeUser
+        user: safeUser,
       });
       console.log("User registered successfully");
     } catch (err) {

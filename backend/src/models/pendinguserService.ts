@@ -29,3 +29,5 @@ class PendingUserService {
     }
 
 }
+
+export default new PendingUserService;
