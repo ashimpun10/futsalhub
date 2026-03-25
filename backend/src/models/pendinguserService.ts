@@ -69,6 +69,17 @@ class PendingUserService {
     }
   );
 }
+
+async changeOtp(username:string,otp:string) {
+  await PendingUser.update(
+    { otp: otp },          // values to set
+    {
+      where: { username,valid:true },     // condition
+    }
+  );
 }
+}
+
+
 
 export default new PendingUserService();
