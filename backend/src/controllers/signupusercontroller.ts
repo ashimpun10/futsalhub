@@ -29,10 +29,10 @@ export const signupUser = async (req: Request, res: Response) => {
         otp: hashedOtp,
         expire: new Date(Date.now() + 60 * 60 * 1000),
       };
-
+      await PendingUserService.invalidateUser(username)
       const result = await PendingUserService.createPendingUser(newUser);
       console.log("Pending user created:", result.toJSON());
-      const { password: _, ...safeUser } = result.toJSON();
+      const { password: _, otp: __, ...safeUser } = result.toJSON();
 
       try {
         await mailer.sendMail({

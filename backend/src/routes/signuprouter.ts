@@ -1,13 +1,11 @@
 import express from "express";
 import { signupUser } from "../controllers/signupusercontroller";
+import verifyOtp from "../controllers/signupotpcontroller";
 const router = express.Router();
 
 router.post("/", signupUser);
 
-router.post("/verify-otp", async (req, res) => {
-  const { username, otp } = req.body;
-  
-});
+router.post("/verify-otp", verifyOtp);
 
 
 export default router;

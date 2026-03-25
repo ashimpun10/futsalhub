@@ -11,10 +11,11 @@ interface PendingUserAttributes {
   expire: Date;
   attempts: number;
   created_at: Date;
+  valid: boolean;
 }
 
 // Creation attributes (id and created_at are optional during creation)
-interface PendingUserCreationAttributes extends Optional<PendingUserAttributes, "id" | "attempts" | "created_at" | "expire"> {}
+interface PendingUserCreationAttributes extends Optional<PendingUserAttributes, "id" | "attempts" | "created_at" | "expire" | "valid"> {}
 
 export class PendingUser extends Model<PendingUserAttributes, PendingUserCreationAttributes>
   implements PendingUserAttributes {
@@ -26,6 +27,7 @@ export class PendingUser extends Model<PendingUserAttributes, PendingUserCreatio
   public expire!: Date;
   public attempts!: number;
   public created_at!: Date;
+  public valid!: boolean;
 
   // timestamps handled manually, no need for Sequelize automatic timestamps
 }
@@ -40,7 +42,6 @@ PendingUser.init(
     username: {
       type: DataTypes.STRING(255),
       allowNull: false,
-      unique: true,
     },
     email: {
       type: DataTypes.STRING(255),
@@ -66,6 +67,10 @@ PendingUser.init(
       type: DataTypes.DATE,
       allowNull: false,
       defaultValue: DataTypes.NOW,
+    },
+    valid: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: true,
     },
   },
   {
