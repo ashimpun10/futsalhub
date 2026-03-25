@@ -6,7 +6,7 @@ import HomePage from './pages/Home/HomePage'
 import SignUp from './pages/SignUp/SignUp'
 import Login from './pages/LogIn/login'
 import LoginDashboard from './pages/LogIn/loginDashboard'
-import VerifyOtp from './pages/otp/verifyOtp'
+import VerifyOtp from './pages/SignUp/verifyOtp'
 import './App.css'
  
 

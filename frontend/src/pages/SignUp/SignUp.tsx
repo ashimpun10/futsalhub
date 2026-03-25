@@ -27,6 +27,7 @@ export default function SignUp(): ReactElement {
       setLoading(false)
       console.log("Username from response:", response.data.user.username);
       sessionStorage.setItem("username", response.data.user.username);
+      sessionStorage.setItem("email",response.data.user.email)
       navigate("/verify-otp");
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
@@ -43,8 +44,13 @@ export default function SignUp(): ReactElement {
 
   return (
     <>
-      
-        <form
+        {loading ? (
+          <div className="max-w-md mx-auto mt-10 p-6 rounded-lg shadow-md bg-gray-400 text-center ">
+            <p className="text-xl my-auto text-green-300 font-extrabold text-center">Your registration is being processed. Please wait</p>
+            </div>
+          ):
+          (
+            <form
           className="max-w-md mx-auto mt-10 p-6 rounded-lg shadow-md bg-gray-400 "
           onSubmit={handleSubmit}
         >
@@ -98,9 +104,6 @@ export default function SignUp(): ReactElement {
               />
             </button>
           </div>
-          {loading && (
-            <p className="text-xl my-5 text-green-300 font-extrabold text-center">Your registration is being processed. Please wait</p>
-          )}
           <button
             type="submit"
             className="w-full bg-blue-500 text-white py-2 rounded active:scale-90"
@@ -108,6 +111,8 @@ export default function SignUp(): ReactElement {
             Sign Up
           </button>
         </form>
+          )}
+        
     </>
   );
 }
