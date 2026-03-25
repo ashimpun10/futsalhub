@@ -1,8 +1,12 @@
 import { useState, type ReactElement } from "react";
-import { axiosClient } from "../../lib/api";
 import axios from "axios";
+import { useNavigate } from "react-router";
+import { axiosClient } from "../../lib/api";
+
+
 
 export default function VerifyOtp(): ReactElement {
+  const navigate=useNavigate()
   const [otp, setOtp] = useState("");
   const [otpError, setOtpError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -18,6 +22,7 @@ export default function VerifyOtp(): ReactElement {
         username,
       });
       console.log(response.data);
+      navigate("/signupDashboard")
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
         setOtpError(true);
