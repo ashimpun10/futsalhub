@@ -6,6 +6,7 @@ import HomePage from './pages/Home/HomePage'
 import SignUp from './pages/SignUp/SignUp'
 import Login from './pages/LogIn/login'
 import LoginDashboard from './pages/LogIn/loginDashboard'
+import VerifyOtp from './pages/otp/verifyOtp'
 import './App.css'
  
 
@@ -25,6 +26,7 @@ function App() {
         <Route path="/" element={<HomePage />} />  
         <Route path="/signup" element={<SignUp />} />
         <Route path="/login" element={isLoggedIn?<LoginDashboard/>:<Login onLogin={LoginTrue} />} />
+        <Route path="/verify-otp" element={<VerifyOtp />} />
       </Routes>
       
     </>
