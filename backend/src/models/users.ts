@@ -59,6 +59,5 @@ User.init(
     updatedAt: "updated_at",
 });
 
-
 export default User;
 export type { UserCreationAttributes };

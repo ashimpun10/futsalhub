@@ -1,45 +1,43 @@
 import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
-import bcrypt from "bcrypt";
-import { userService } from "../models/userService";
+import { Strategy as JwtStrategy, ExtractJwt } from "passport-jwt";
+import bcrypt from "bcryptjs";
+import User from "../models/userService";
 
-declare global {
-  namespace Express {
-    interface User {
-      id: number;
-      username: string;
-      password: string;
-      email: string;
+const JWT_SECRET = process.env.JWT_secret!;
+
+passport.use(
+  new LocalStrategy(async (username, password, done) => {
+    try {
+      const user = await User.getUserByUsername(username);
+
+      if (!user) return done(null, false, { message: "User not found" });
+
+      const isMatch = await bcrypt.compare(password, user.password);
+      if (!isMatch) return done(null, false, { message: "Wrong password" });
+
+      return done(null, user);
+    } catch (err) {
+      return done(err);
     }
-  }
-}
+  }),
+);
 
-export default function passportConfigure() {
-  passport.use(
-    new LocalStrategy(async (username, password, done) => {
+passport.use(
+  new JwtStrategy(
+    {
+      jwtFromRequest: ExtractJwt.fromExtractors([(req) => req?.cookies?.token]),
+      secretOrKey: JWT_SECRET,
+    },
+    async (payload, done) => {
       try {
-        const user = await userService.getUserByUsername(username);
-        if (!user) {
-          return done(null, false, { message: "Incorrect username." });
-        } else {
-          const isMatch = await bcrypt.compare(password, user.password);
-          if (!isMatch) {
-            return done(null, false, { message: "Incorrect password." });
-          } else {
-            return done(null, user);
-          }
-        }
+        const user = await User.getUserById(payload.id);
+        if (!user) return done(null, false);
+        return done(null, user);
       } catch (err) {
         return done(err, false);
       }
-    }),
-  );
-  passport.serializeUser((user, done) => done(null, user.id));
-  passport.deserializeUser(async (id, done) => {
-    const user = await userService.getUserById(id as number);
-
-    if (!user) return done(null, null);
-
-    done(null, user);
-  });
-}
+    },
+  ),
+);
+export default passport;

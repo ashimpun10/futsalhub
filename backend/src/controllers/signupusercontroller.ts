@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 import bcrypt from "bcryptjs";
 import { Request, Response } from "express";
-import { userService } from "../models/userService";
+import  userService  from "../models/userService";
 
 import PendingUserService from "../models/pendinguserService";
 import generateOtp from "../utils/otp";

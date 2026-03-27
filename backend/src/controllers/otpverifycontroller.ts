@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import bcrypt from "bcrypt";
-import { userService } from "../models/userService";
+import  userService  from "../models/userService";
 import pendingUserService from "../models/pendinguserService";
 
 const verifyOtp = async (req: Request, res: Response) => {

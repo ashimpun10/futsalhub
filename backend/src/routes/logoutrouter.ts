@@ -1,18 +1,15 @@
-import { Router, Request, Response, NextFunction } from "express";
+import { Router, Request, Response } from "express";
 
 const router = Router();
 
-router.post("/", (req: Request, res: Response, next: NextFunction): void => {
-  req.logout(function (err: Error | null) {
-    if (err) return next(err);
-
-    req.session.destroy((destroyErr: Error | undefined) => {
-      if (destroyErr) return next(destroyErr);
-
-      res.clearCookie("connect.sid");
-      res.json({ message: "Logged out successfully" });
-    });
+router.post("/", (req: Request, res: Response) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: false,
   });
+
+  return res.json({ message: "Logged out successfully" });
 });
 
 export default router;
