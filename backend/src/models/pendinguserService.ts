@@ -61,25 +61,23 @@ class PendingUserService {
     // Refresh the instance to get the updated value
     await User.reload();
   }
-  async  invalidateUser(username:string) {
-  await PendingUser.update(
-    { valid: false },          // values to set
-    {
-      where: { username },     // condition
-    }
-  );
-}
+  async invalidateUser(username: string) {
+    await PendingUser.update(
+      { valid: false }, // values to set
+      {
+        where: { username }, // condition
+      },
+    );
+  }
 
-async changeOtp(username:string,otp:string) {
-  await PendingUser.update(
-    { otp: otp },          // values to set
-    {
-      where: { username,valid:true },     // condition
-    }
-  );
+  async changeOtp(username: string, otp: string) {
+    await PendingUser.update(
+      { otp: otp }, // values to set
+      {
+        where: { username, valid: true }, // condition
+      },
+    );
+  }
 }
-}
-
-
 
 export default new PendingUserService();

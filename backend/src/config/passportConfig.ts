@@ -4,7 +4,7 @@ import { Strategy as JwtStrategy, ExtractJwt } from "passport-jwt";
 import bcrypt from "bcryptjs";
 import User from "../models/userService";
 
-const JWT_SECRET = process.env.JWT_secret!;
+const JWT_SECRET = process.env.JWT_SECRET!;
 
 passport.use(
   new LocalStrategy(async (username, password, done) => {
@@ -31,7 +31,7 @@ passport.use(
     },
     async (payload, done) => {
       try {
-        const user = await User.getUserById(payload.id);
+        const user = await User.getUserById(payload.userId);
         if (!user) return done(null, false);
         return done(null, user);
       } catch (err) {

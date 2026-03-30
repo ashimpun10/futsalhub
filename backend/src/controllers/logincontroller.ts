@@ -1,10 +1,10 @@
 import { Request,Response,NextFunction } from "express"
 import passport from "passport";
-import jwt from "jsonwebtoken";
 
+import { generateAccessToken, generateHashedToken, generateRefreshToken } from "../utils/token";
 import  User  from "../models/users"; 
+import RefreshTokenService from "../models/refreshTokenService";
 
-const JWT_SECRET = process.env.JWT_SECRET!;
 
 const loginController= (req:Request,res:Response,next:NextFunction)=>{
     passport.authenticate(
@@ -19,20 +19,35 @@ const loginController= (req:Request,res:Response,next:NextFunction)=>{
         });
       }
 
-      const token = jwt.sign(
-        { id: user.id, username: user.username },
-        JWT_SECRET,
-        { expiresIn: "1d" }
-      );
+      const accessToken = generateAccessToken(user.id);
+      const refreshToken = generateHashedToken();
+      const refreshTokenJWT = generateRefreshToken(refreshToken);
+    
+      
+      const newToken={
+        userid: user.id,
+        token: refreshToken,
+         expiresat : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
+      }
+      RefreshTokenService.createRefreshToken(newToken);
 
       // Backend sets it
-res.cookie("token", token, {
+res.cookie("token", accessToken, {
   httpOnly: true,   // JS can't access it
   secure: false,     // HTTPS only
   sameSite: "lax", //
-  maxAge: 24 * 60 * 60 * 1000
+  maxAge: 15 * 60 * 1000
 });
-      return res.json({ token });
+  res.cookie("refreshToken", refreshTokenJWT, {
+    httpOnly: true,
+    secure: false,
+    sameSite: "lax",
+    maxAge: 7 * 24 * 60 * 60 * 1000
+  });
+    return res.json({ 
+  success: true, 
+  user: { id: user.id, name: user.username }  
+});
     }
   )(req, res, next);
 

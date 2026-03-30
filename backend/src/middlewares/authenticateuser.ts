@@ -1,5 +1,18 @@
 import { Request, Response, NextFunction } from "express";
 import passport from "../config/passportConfig";
+import User from "../models/users";
+
+declare global {
+  namespace Express {
+    interface User {
+      id: number;
+      username:string;
+      email: string;
+    }
+  }
+}
+
+
 
  const isAuthenticated = (
   req: Request,
@@ -9,7 +22,7 @@ import passport from "../config/passportConfig";
   return passport.authenticate(
     "jwt",
     { session: false },
-    (err: any, user: any, info: any) => {
+    (err: any, user: User, info: any) => {
       if (err) return next(err);
 
       if (!user) {

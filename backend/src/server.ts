@@ -11,6 +11,7 @@ import loginRouter from "./routes/loginrouter";
 import logoutRouter from "./routes/logoutrouter";
 import logincheckRouter from "./routes/loginCheckRouter";
 import topRatedRouter from "./routes/courtsRouter";
+import refreshTokenRouter from "./routes/refreshtokenrouter";
 
 dotenv.config();
 
@@ -50,6 +51,7 @@ app.use("/login", loginRouter);
 app.use("/logout", logoutRouter);
 app.use("/logincheck", logincheckRouter);
 app.use("/courts", topRatedRouter);
+app.use("/refresh-token", refreshTokenRouter);
 
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
   console.error(err.message);

@@ -9,6 +9,12 @@ router.post("/", (req: Request, res: Response) => {
     secure: false,
   });
 
+  res.clearCookie("refreshToken", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: false,
+  });
+
   return res.json({ message: "Logged out successfully" });
 });
 

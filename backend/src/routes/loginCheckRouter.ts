@@ -7,6 +7,7 @@ router.get(
   "/",
   passport.authenticate("jwt", { session: false }),
   (req, res) => {
+    console.log("cookies:", req.cookies);
     return res.json({
       message: "Authenticated access granted",
       loggedIn: true,

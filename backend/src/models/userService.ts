@@ -8,7 +8,7 @@ class UserService {
   }
 
   async getUserById(id: number): Promise<User | null> {
-    return await User.findByPk(id,{raw:true});
+    return await User.findByPk(id,{raw:true,attributes: { exclude: ["password"] }});
   }
 
   async getUserByEmail(email: string): Promise<User | null> {
