@@ -17,7 +17,7 @@ export default function Header({ LoggedIn, onLogin, onLogout }: HeaderProps) {
   useEffect(() => {
     const checkLoginStatus = async () => {
       try {
-        const res = await axiosClient.get("/logincheck");
+        const res = await axiosClient.get("/logincheck/");
         onLogin();
         console.log("Login status:", res.data);
       } catch (error) {
@@ -105,7 +105,7 @@ export default function Header({ LoggedIn, onLogin, onLogout }: HeaderProps) {
               to="/signup"
               className="hover:scale-110 p-2  bg-gray-700 rounded-md w-20 text-center"
             >
-              Sign Up
+              Register
             </NavLink>
           </>
         )}
