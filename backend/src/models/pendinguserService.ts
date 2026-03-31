@@ -61,6 +61,7 @@ class PendingUserService {
     // Refresh the instance to get the updated value
     await User.reload();
   }
+  
   async invalidateUser(username: string) {
     await PendingUser.update(
       { valid: false }, // values to set

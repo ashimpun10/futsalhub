@@ -11,12 +11,13 @@ export interface RefreshTokenAttributes {
   expiresat: Date;
   createdat?: Date;
   revoked: boolean;
+  replacedbytoken?: string | null;
 }
 
 // 2. Creation attributes (optional fields during creation)
 interface RefreshTokenCreationAttributes extends Optional<
   RefreshTokenAttributes,
-  "id" | "createdat" | "revoked"
+  "id" | "createdat" | "revoked" | "replacedbytoken"
 > {}
 
 // 3. Model class
@@ -30,7 +31,7 @@ class RefreshToken
   public expiresat!: Date;
   public createdat!: Date;
   public revoked!: boolean;
-
+  replacedbytoken?: string;
 }
 
 // 4. Init model
@@ -56,6 +57,10 @@ RefreshToken.init(
     revoked: {
       type: DataTypes.BOOLEAN,
       defaultValue: false,
+    },
+    replacedbytoken: { 
+      type: DataTypes.STRING,
+      allowNull: true,
     },
   },
   {

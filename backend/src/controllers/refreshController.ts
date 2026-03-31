@@ -2,8 +2,9 @@ import jwt from 'jsonwebtoken';
 import { Request, Response } from 'express';    
 
 
-import { generateAccessToken } from '../utils/token';
+import { generateAccessToken,generateHashedToken,generateRefreshToken } from '../utils/token';
 import refreshTokenService from '../models/refreshTokenService';
+import RefreshToken from '../models/refreshToken';
 
 const refreshController = async (req: Request, res: Response) => {
   console.log("Refresh token attempt:", req.cookies);
@@ -20,6 +21,10 @@ const refreshController = async (req: Request, res: Response) => {
     
     const dbToken = await refreshTokenService.getRefreshTokenByToken(hashedTokenFromJWT);
     console.log("DB Token:", dbToken);
+
+    if(dbToken.revoked){
+      return res.status(401).json({ error: 'Refresh token revoked' });
+    }
     
     if (!dbToken || dbToken.expiresat < new Date()) {
       console.log("Invalid or expired refresh token");
@@ -31,13 +36,30 @@ const refreshController = async (req: Request, res: Response) => {
     
     // 4. Generate new access token
     const newAccessToken = generateAccessToken(userId);
-    
+    const newHashedToken = generateHashedToken();
+    const newRefreshToken = generateRefreshToken(newHashedToken);
+
+    const newToken={
+        userid: dbToken.userid,
+        token: newHashedToken,
+         expiresat : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
+      }
+    await refreshTokenService.createRefreshToken(newToken);
+    await refreshTokenService.replaceToken(newHashedToken, dbToken.token);
+    await refreshTokenService.revokeToken(dbToken.token);
     // 5. Set new access cookie
     res.cookie('token', newAccessToken, {
       httpOnly: true,
       secure: false,
       sameSite: 'lax',
       maxAge: 15 * 60 * 1000
+    });
+
+    res.cookie('refreshToken', newRefreshToken, {
+      httpOnly: true,
+      secure: false,
+      sameSite: 'lax',
+      maxAge: 7 * 24 * 60 * 60 * 1000
     });
     
     res.json({ success: true });

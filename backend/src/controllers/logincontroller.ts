@@ -10,7 +10,7 @@ const loginController= (req:Request,res:Response,next:NextFunction)=>{
     passport.authenticate(
     "local",
     { session: false },
-    (err: Error | null, user: User | false, info: any) => {
+    async (err: Error | null, user: User | false, info: any) => {
       if (err) return next(err);
 
       if (!user) {
@@ -29,7 +29,7 @@ const loginController= (req:Request,res:Response,next:NextFunction)=>{
         token: refreshToken,
          expiresat : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
       }
-      RefreshTokenService.createRefreshToken(newToken);
+     await RefreshTokenService.createRefreshToken(newToken);
 
       // Backend sets it
 res.cookie("token", accessToken, {

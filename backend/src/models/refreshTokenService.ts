@@ -12,6 +12,25 @@ class RefreshTokenService {
   async getRefreshTokenByToken(token: string): Promise<RefreshToken | null> {
     return await RefreshToken.findOne({ where: { token , revoked: false },raw:true });
   }
+
+  async replaceToken(token: string,oldToken: string): Promise<void> {
+      await RefreshToken.update(
+        { replacedbytoken: token }, // values to set
+        {
+          where: { token: oldToken }, // condition
+        },
+      );
+    }
+
+    async revokeToken(token: string, ): Promise<void> {
+      await RefreshToken.update(
+        { revoked: true }, // values to set
+        {
+          where: { token }, // condition
+        },
+      );
+    }
 }
+
 
 export default new RefreshTokenService();

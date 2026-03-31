@@ -1,8 +1,17 @@
 import { Router, Request, Response } from "express";
+import jwt from "jsonwebtoken";
+import refreshTokenService from "../models/refreshTokenService";
 
 const router = Router();
 
-router.post("/", (req: Request, res: Response) => {
+router.post("/", async (req: Request, res: Response) => {
+  const refreshToken = req.cookies.refreshToken;
+    const REFRESH_SECRET = process.env.REFRESH_SECRET!;
+
+  const decodedToken = jwt.verify(refreshToken,REFRESH_SECRET) as { token: string } | null;
+
+  await refreshTokenService.revokeToken(decodedToken?.token || "");
+
   res.clearCookie("token", {
     httpOnly: true,
     sameSite: "lax",
