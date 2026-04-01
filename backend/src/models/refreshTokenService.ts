@@ -1,3 +1,4 @@
+import { Op } from "sequelize";
 import RefreshToken from "./refreshToken";
 import { RefreshTokenCreationAttributes } from "./refreshToken";
 
@@ -30,7 +31,23 @@ class RefreshTokenService {
         },
       );
     }
+
+    async cleanupExpiredRevokedTokens(): Promise<number> {
+    const deleted:number=await RefreshToken.destroy({
+      where: {
+        [Op.or]: [
+          { revoked: true },
+          { expiresat: { [Op.lt]: new Date() } } 
+        ]
+      },
+      
+      
+    });
+    return deleted;
+  }
+
 }
+
 
 
 export default new RefreshTokenService();

@@ -29,7 +29,12 @@ const loginController= (req:Request,res:Response,next:NextFunction)=>{
         token: refreshToken,
          expiresat : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
       }
+      try{
      await RefreshTokenService.createRefreshToken(newToken);
+      }catch(error){
+        console.error("Error storing refresh token in database:", error);
+        return res.status(500).json({ message: "Internal server error" });
+      }
 
       // Backend sets it
 res.cookie("token", accessToken, {

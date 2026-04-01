@@ -12,6 +12,7 @@ import logoutRouter from "./routes/logoutrouter";
 import logincheckRouter from "./routes/loginCheckRouter";
 import topRatedRouter from "./routes/courtsRouter";
 import refreshTokenRouter from "./routes/refreshtokenrouter";
+import refreshCleanupSchedule from "./cron/refreshtokenCleanup";
 
 dotenv.config();
 
@@ -58,6 +59,7 @@ app.use((err: any, req: Request, res: Response, next: NextFunction) => {
   res.status(500).json({ error: err.message });
 });
 
+refreshCleanupSchedule.start();
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
