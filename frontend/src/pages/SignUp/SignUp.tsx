@@ -12,6 +12,7 @@ export default function SignUp(): ReactElement {
     username: "",
     email: "",
     password: "",
+    fullname: "",
   });
   const [isShowPassword, setShowPassword] = useState(false);
   const [suggestion, setSuggestion] = useState("");
@@ -63,6 +64,14 @@ export default function SignUp(): ReactElement {
             onChange={(e) => {
               setFormData({ ...formData, username: e.target.value });
               setSuggestion("");
+            }}
+          />
+          <input
+            type="text"
+            placeholder="Full Name"
+            className="w-full mb-4 p-2  bg-white rounded"
+            required
+            onChange={(e) => {                setFormData({ ...formData, fullname: e.target.value });              setSuggestion("");
             }}
           />
           {suggestion && (

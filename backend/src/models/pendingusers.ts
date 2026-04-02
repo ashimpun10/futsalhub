@@ -12,6 +12,7 @@ interface PendingUserAttributes {
   attempts: number;
   created_at: Date;
   valid: boolean;
+  fullname: string;
 }
 
 // Creation attributes (id and created_at are optional during creation)
@@ -28,6 +29,7 @@ export class PendingUser extends Model<PendingUserAttributes, PendingUserCreatio
   public attempts!: number;
   public created_at!: Date;
   public valid!: boolean;
+  public fullname!: string; // Add fullname to the model
 
   // timestamps handled manually, no need for Sequelize automatic timestamps
 }
@@ -71,6 +73,10 @@ PendingUser.init(
     valid: {
       type: DataTypes.BOOLEAN,
       defaultValue: true,
+    },
+    fullname: {
+      type: DataTypes.STRING(255),
+      allowNull: false,
     },
   },
   {

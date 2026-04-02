@@ -35,6 +35,7 @@ const verifyOtp = async (req: Request, res: Response) => {
     username: pendingUser.username,
     email: pendingUser.email,
     password: pendingUser.password,
+    name: pendingUser.fullname,
   };
   await userService.createUser(newUser);
 

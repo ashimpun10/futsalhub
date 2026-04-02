@@ -9,7 +9,7 @@ import mailer from "../utils/mailer";
 
 dotenv.config();
 export const signupUser = async (req: Request, res: Response) => {
-  const { username, email, password } = req.body;
+  const { username, email, password, fullname } = req.body;
 
   const existingUser = await userService.getUserByUsername(username);
   if (existingUser) {
@@ -28,6 +28,7 @@ export const signupUser = async (req: Request, res: Response) => {
         password: hashedPassword,
         otp: hashedOtp,
         expire: new Date(Date.now() + 60 * 60 * 1000),
+        fullname:fullname,
       };
       await PendingUserService.invalidateUser(username)
       const result = await PendingUserService.createPendingUser(newUser);

@@ -8,6 +8,7 @@ interface UserAttributes {
   password: string;
   created_at?: Date;
   updated_at?: Date;
+  name:string;
 }
 
 interface UserCreationAttributes extends Optional<UserAttributes, "id" | "created_at" | "updated_at"> {}
@@ -19,6 +20,7 @@ class User extends Model<UserAttributes, UserCreationAttributes> implements User
   public password!: string; 
   public created_at!: Date;
   public updated_at!: Date; 
+  public name!: string;
 }
 
 User.init(
@@ -36,8 +38,13 @@ User.init(
     email: {
         type: DataTypes.STRING(100),
         allowNull: false,
+        unique:true,
     },
     password: {
+        type: DataTypes.STRING(100),
+        allowNull: false,
+    },
+    name:{
         type: DataTypes.STRING(100),
         allowNull: false,
     },
