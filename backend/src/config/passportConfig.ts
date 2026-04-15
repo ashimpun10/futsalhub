@@ -2,7 +2,7 @@ import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
 import { Strategy as JwtStrategy, ExtractJwt } from "passport-jwt";
 import bcrypt from "bcryptjs";
-import User from "../models/userService";
+import User from "../models/userService.js";
 
 const JWT_SECRET = process.env.JWT_SECRET!;
 

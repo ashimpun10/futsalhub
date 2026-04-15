@@ -1,5 +1,5 @@
-import courtModel from "./courts";
-import { CourtCreationAttributes as CourtInput } from "./courts";
+import courtModel from "./courts.js";
+import { CourtCreationAttributes as CourtInput } from "./courts.js";
 
 
 const CourtService = {

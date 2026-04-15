@@ -1,5 +1,6 @@
 import { Model, DataTypes, Optional } from "sequelize";
-import { sequelize } from "../config/db"; 
+
+import { sequelize } from "../config/db.js"; 
 
 // Attributes interface
 interface PendingUserAttributes {

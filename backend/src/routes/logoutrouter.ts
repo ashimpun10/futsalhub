@@ -1,6 +1,6 @@
 import { Router, Request, Response } from "express";
 import jwt from "jsonwebtoken";
-import refreshTokenService from "../models/refreshTokenService";
+import refreshTokenService from "../models/refreshTokenService.js";
 
 const router = Router();
 

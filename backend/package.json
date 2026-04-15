@@ -2,9 +2,10 @@
   "name": "backend",
   "version": "1.0.0",
   "description": "",
+  "type":"module",
   "main": "server.js",
   "scripts": {
-    "start": "ts-node src/server.ts"
+    "start": "node --loader ts-node/esm src/server.ts"
   },
   "keywords": [],
   "author": "",
@@ -20,6 +21,7 @@
     "bcryptjs": "^3.0.3",
     "body-parser": "^2.2.2",
     "connect-pg-simple": "^10.0.0",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",

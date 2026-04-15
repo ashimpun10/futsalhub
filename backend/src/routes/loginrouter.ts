@@ -1,5 +1,5 @@
-import { Router, Request, Response, NextFunction } from "express";
-import loginController from "../controllers/logincontroller";
+import { Router } from "express";
+import loginController from "../controllers/logincontroller.js";
 
 const router = Router();
 

@@ -1,9 +1,9 @@
 import { Request,Response } from "express";
 import bcrypt from "bcrypt"
 
-import generateOtp from "../utils/otp";
-import mailer from "../utils/mailer";
-import pendinguserService from "../models/pendinguserService";
+import generateOtp from "../utils/otp.js";
+import mailer from "../utils/mailer.js";
+import pendinguserService from "../models/pendinguserService.js";
 
 
 const resendOtp= async (req:Request,res:Response)=>{

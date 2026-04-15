@@ -1,7 +1,7 @@
-// models/refreshToken.model.ts
+
 
 import { Model, DataTypes, Optional } from "sequelize";
-import { sequelize } from "../config/db"; // adjust path if needed
+import { sequelize } from "../config/db.js"; // adjust path if needed
 
 // 1. Interface (attributes)
 export interface RefreshTokenAttributes {

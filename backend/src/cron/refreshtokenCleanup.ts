@@ -1,5 +1,5 @@
 import nodeCron from "node-cron";
-import refreshTokenService from "../models/refreshTokenService";
+import refreshTokenService from "../models/refreshTokenService.js";
 
 const refreshCleanupSchedule = nodeCron.schedule('0 22 * * 3', async () => {
   console.log('Running every Wednesday at 10 PM — Nepal time!');

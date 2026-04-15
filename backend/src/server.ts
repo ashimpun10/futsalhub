@@ -3,21 +3,26 @@ import cors from "cors";
 import dotenv from "dotenv";
 import path from "path";
 import cookieParser from "cookie-parser"
+import { fileURLToPath } from "url";
 
-import passport from "./config/passportConfig";
+import passport from "./config/passportConfig.js";
 
-import signupRouter from "./routes/signuprouter";
-import loginRouter from "./routes/loginrouter";
-import logoutRouter from "./routes/logoutrouter";
-import logincheckRouter from "./routes/loginCheckRouter";
-import topRatedRouter from "./routes/courtsRouter";
-import refreshTokenRouter from "./routes/refreshtokenrouter";
-import refreshCleanupSchedule from "./cron/refreshtokenCleanup";
+import signupRouter from "./routes/signuprouter.js";
+import loginRouter from "./routes/loginrouter.js";
+import logoutRouter from "./routes/logoutrouter.js";
+import logincheckRouter from "./routes/loginCheckRouter.js";
+import topRatedRouter from "./routes/courtsRouter.js";
+import refreshTokenRouter from "./routes/refreshtokenrouter.js";
+import refreshCleanupSchedule from "./cron/refreshtokenCleanup.js";
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const allowedOrigins = ["http://localhost:5173"];
 

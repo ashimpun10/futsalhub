@@ -1,6 +1,6 @@
 // utils/token.ts
 import jwt from "jsonwebtoken";
-import crypto, { hash } from "crypto";
+import crypto from "crypto";
 
 const ACCESS_SECRET = process.env.JWT_SECRET!;
 const REFRESH_SECRET = process.env.REFRESH_SECRET!;

@@ -1,5 +1,5 @@
-import User from "./users";
-import { UserCreationAttributes } from "./users";
+import User from "./users.js";
+import { UserCreationAttributes } from "./users.js";
 
 class UserService {
   async createUser(data: UserCreationAttributes): Promise<User> {

@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from "express";
-import passport from "../config/passportConfig";
-import User from "../models/users";
+
+import passport from "../config/passportConfig.js";
+import User from "../models/users.js";
 
 declare global {
   namespace Express {

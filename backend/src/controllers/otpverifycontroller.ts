@@ -1,7 +1,8 @@
 import { Request, Response } from "express";
 import bcrypt from "bcrypt";
-import  userService  from "../models/userService";
-import pendingUserService from "../models/pendinguserService";
+
+import  userService  from "../models/userService.js";
+import pendingUserService from "../models/pendinguserService.js";
 
 const verifyOtp = async (req: Request, res: Response) => {
   const { username, otp } = req.body;

@@ -1,7 +1,7 @@
 import express from "express";
-import { signupUser } from "../controllers/signupusercontroller";
-import verifyOtp from "../controllers/otpverifycontroller";
-import resendOtp from "../controllers/resendotpcontroller"
+import { signupUser } from "../controllers/signupusercontroller.js";
+import verifyOtp from "../controllers/otpverifycontroller.js";
+import resendOtp from "../controllers/resendotpcontroller.js"
 const router = express.Router();
 
 router.post("/", signupUser);

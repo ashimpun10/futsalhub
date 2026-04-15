@@ -1,5 +1,5 @@
 import { Request, Router, Response } from "express";
-import passport from "../config/passportConfig";
+import passport from "../config/passportConfig.js";
 
 const router = Router();
 

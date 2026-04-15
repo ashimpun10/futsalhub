@@ -13,7 +13,7 @@ const db = new pg.Pool({
 });
 
 
-const sequelize = new Sequelize("futsalhub", process.env.DB_USER, process.env.DB_PASSWORD, {
+const sequelize = new Sequelize("futsalhub", process.env.DB_USER as string, process.env.DB_PASSWORD, {
   host: process.env.DB_HOST,
   dialect: "postgres",
   pool: {

@@ -5,9 +5,9 @@ import {
   generateAccessToken,
   generateHashedToken,
   generateRefreshToken,
-} from "../utils/token";
-import refreshTokenService from "../models/refreshTokenService";
-import RefreshToken from "../models/refreshToken";
+} from "../utils/token.js";
+import refreshTokenService from "../models/refreshTokenService.js";
+import RefreshToken from "../models/refreshToken.js";
 
 const refreshController = async (req: Request, res: Response) => {
   console.log("Refresh token attempt:", req.cookies);
@@ -28,7 +28,7 @@ const refreshController = async (req: Request, res: Response) => {
       await refreshTokenService.getRefreshTokenByToken(hashedTokenFromJWT);
     console.log("DB Token:", dbToken);
 
-    if (dbToken.revoked) {
+    if (dbToken?.revoked) {
       return res.status(401).json({ error: "Refresh token revoked" });
     }
 

@@ -1,9 +1,9 @@
 import { Request,Response,NextFunction } from "express"
 import passport from "passport";
 
-import { generateAccessToken, generateHashedToken, generateRefreshToken } from "../utils/token";
-import  User  from "../models/users"; 
-import RefreshTokenService from "../models/refreshTokenService";
+import { generateAccessToken, generateHashedToken, generateRefreshToken } from "../utils/token.js";
+import  User  from "../models/users.js"; 
+import RefreshTokenService from "../models/refreshTokenService.js";
 
 
 const loginController= (req:Request,res:Response,next:NextFunction)=>{

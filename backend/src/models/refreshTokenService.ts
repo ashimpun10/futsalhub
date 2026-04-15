@@ -1,6 +1,6 @@
 import { Op } from "sequelize";
-import RefreshToken from "./refreshToken";
-import { RefreshTokenCreationAttributes } from "./refreshToken";
+import RefreshToken from "./refreshToken.js";
+import { RefreshTokenCreationAttributes } from "./refreshToken.js";
 
 class RefreshTokenService {
   async createRefreshToken(data: RefreshTokenCreationAttributes): Promise<RefreshToken> {

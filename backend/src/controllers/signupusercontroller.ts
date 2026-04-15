@@ -1,11 +1,12 @@
 import dotenv from "dotenv";
 import bcrypt from "bcryptjs";
 import { Request, Response } from "express";
-import  userService  from "../models/userService";
 
-import PendingUserService from "../models/pendinguserService";
-import generateOtp from "../utils/otp";
-import mailer from "../utils/mailer";
+
+import  userService  from "../models/userService.js";
+import PendingUserService from "../models/pendinguserService.js";
+import generateOtp from "../utils/otp.js";
+import mailer from "../utils/mailer.js";
 
 dotenv.config();
 export const signupUser = async (req: Request, res: Response) => {

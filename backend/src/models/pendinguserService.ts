@@ -1,5 +1,5 @@
-import PendingUser from "./pendingusers";
-import { PendingUserCreationAttributes } from "./pendingusers";
+import PendingUser from "./pendingusers.js";
+import { PendingUserCreationAttributes } from "./pendingusers.js";
 
 class PendingUserService {
   // Create a new pending user
