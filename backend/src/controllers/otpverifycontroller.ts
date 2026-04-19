@@ -1,20 +1,26 @@
 import { Request, Response } from "express";
 import bcrypt from "bcrypt";
 
-import  userService  from "../models/userService.js";
-import pendingUserService from "../models/pendinguserService.js";
+
+import userService from "../services/userService.js";
+import pendingUserService from "../services/pendinguserService.js";
+
 
 const verifyOtp = async (req: Request, res: Response) => {
   const { username, otp } = req.body;
 
   const pendingUser = await pendingUserService.getValidPendingUser(username);
   if (!pendingUser) {
-    return res.status(404).json({ message: "Pending user not found or not valid" });
+    return res
+      .status(404)
+      .json({ message: "Pending user not found or not valid" });
   }
 
   if (pendingUser.expire <= new Date()) {
     await pendingUserService.invalidateUser(username);
-    return res.status(400).json({ message: "OTP has expired! Please register again." });
+    return res
+      .status(400)
+      .json({ message: "OTP has expired! Please register again." });
   }
 
   if (pendingUser.attempts >= 5) {

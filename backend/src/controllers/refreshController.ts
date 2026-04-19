@@ -6,8 +6,7 @@ import {
   generateHashedToken,
   generateRefreshToken,
 } from "../utils/token.js";
-import refreshTokenService from "../models/refreshTokenService.js";
-import RefreshToken from "../models/refreshToken.js";
+import refreshTokenService from "../services/refreshTokenService.js";
 
 const refreshController = async (req: Request, res: Response) => {
   console.log("Refresh token attempt:", req.cookies);
@@ -22,10 +21,12 @@ const refreshController = async (req: Request, res: Response) => {
     const decoded = jwt.verify(refreshTokenFromCookie, REFRESH_SECRET) as {
       token: string;
     };
+
     const hashedTokenFromJWT = decoded.token;
 
     const dbToken =
       await refreshTokenService.getRefreshTokenByToken(hashedTokenFromJWT);
+
     console.log("DB Token:", dbToken);
 
     if (dbToken?.revoked) {
@@ -37,10 +38,8 @@ const refreshController = async (req: Request, res: Response) => {
       return res.status(401).json({ error: "Invalid refresh token" });
     }
 
-    // 3. Get userId from DB
     const userId = dbToken.userid;
 
-    // 4. Generate new access token
     const newAccessToken = generateAccessToken(userId);
     const newHashedToken = generateHashedToken();
     const newRefreshToken = generateRefreshToken(newHashedToken);
@@ -50,7 +49,7 @@ const refreshController = async (req: Request, res: Response) => {
       token: newHashedToken,
       expiresat: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
     };
-    
+
     try {
       await refreshTokenService.createRefreshToken(newToken);
       await refreshTokenService.replaceToken(newHashedToken, dbToken.token);
@@ -60,7 +59,6 @@ const refreshController = async (req: Request, res: Response) => {
       return res.status(500).json({ message: "Internal server error" });
     }
 
-    // 5. Set new access cookie
     res.cookie("token", newAccessToken, {
       httpOnly: true,
       secure: false,

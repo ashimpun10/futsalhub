@@ -1,6 +1,7 @@
+import "./env.js"
+
 import express, { Request, Response, NextFunction } from "express";
 import cors from "cors";
-import dotenv from "dotenv";
 import path from "path";
 import cookieParser from "cookie-parser"
 import { fileURLToPath } from "url";
@@ -15,7 +16,7 @@ import topRatedRouter from "./routes/courtsRouter.js";
 import refreshTokenRouter from "./routes/refreshtokenrouter.js";
 import refreshCleanupSchedule from "./cron/refreshtokenCleanup.js";
 
-dotenv.config();
+
 
 const app = express();
 const PORT = process.env.PORT || 3000;

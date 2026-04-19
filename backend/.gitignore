@@ -23,3 +23,9 @@ Thumbs.db
 # Editor folders
 .vscode/
 .idea/
+
+/src/generated/prisma
+
+/src/generated/prisma
+
+

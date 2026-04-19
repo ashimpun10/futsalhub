@@ -1,25 +1,11 @@
 import { Request, Response, NextFunction } from "express";
+import { Prisma } from "../generated/prisma/client.js";
 
 import passport from "../config/passportConfig.js";
-import User from "../models/users.js";
 
-declare global {
-  namespace Express {
-    interface User {
-      id: number;
-      username:string;
-      email: string;
-    }
-  }
-}
+type User=Prisma.usersGetPayload<{}>;
 
-
-
- const isAuthenticated = (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
+const isAuthenticated = (req: Request, res: Response, next: NextFunction) => {
   return passport.authenticate(
     "jwt",
     { session: false },
@@ -32,10 +18,10 @@ declare global {
         });
       }
 
-      req.user = user; // attach user to request
+      req.user = user; 
 
       next();
-    }
+    },
   )(req, res, next);
 };
-export default isAuthenticated
+export default isAuthenticated;
