@@ -2,21 +2,24 @@ import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
 import { Strategy as JwtStrategy, ExtractJwt } from "passport-jwt";
 import bcrypt from "bcryptjs";
-import User from "../services/userService.js";
+import type { Request } from "express";
 
-const JWT_SECRET = process.env.JWT_SECRET!;
+import { authService } from "@/modules/auth/auth.service.js";
+import { env } from "./env.js";
 
 passport.use(
   new LocalStrategy(async (username, password, done) => {
     try {
-      const user = await User.getUserByUsername(username);
+      const user = await authService.getUserByUsername(username);
+      const isMatch = user ? await bcrypt.compare(password, user.password) : false;
 
-      if (!user) return done(null, false, { message: "User not found" });
+      if (!user || !isMatch) {
+        return done(null, false, { message: "Invalid username or password" });
+      }
 
-      const isMatch = await bcrypt.compare(password, user.password);
-      if (!isMatch) return done(null, false, { message: "Wrong password" });
-
-      return done(null, user);
+      // The hash is only needed for the comparison above; never attach it to req.user.
+      const { password: _password, ...safeUser } = user;
+      return done(null, safeUser);
     } catch (err) {
       return done(err);
     }
@@ -26,18 +29,23 @@ passport.use(
 passport.use(
   new JwtStrategy(
     {
-      jwtFromRequest: ExtractJwt.fromExtractors([(req) => req?.cookies?.token]),
-      secretOrKey: JWT_SECRET,
+      jwtFromRequest: ExtractJwt.fromExtractors([
+        (req: Request) =>
+          typeof req.cookies?.token === "string" ? req.cookies.token : null,
+      ]),
+      secretOrKey: env.JWT_SECRET,
+      algorithms: ["HS256"],
     },
-    async (payload, done) => {
+    async (payload: { userId?: unknown }, done) => {
       try {
-        const user = await User.getUserById(payload.userId);
-        if (!user) return done(null, false);
-        return done(null, user);
+        if (typeof payload.userId !== "number") return done(null, false);
+        const user = await authService.getUserById(payload.userId);
+        return done(null, user ?? false);
       } catch (err) {
         return done(err, false);
       }
     },
   ),
 );
+
 export default passport;

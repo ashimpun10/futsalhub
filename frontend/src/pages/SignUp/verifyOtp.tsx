@@ -1,7 +1,7 @@
 import { useState, type ReactElement } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router";
-import { axiosClient } from "../../lib/api";
+import { axiosClient } from "@/lib/api";
 
 
 

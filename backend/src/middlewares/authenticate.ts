@@ -1,15 +1,13 @@
-import { Request, Response, NextFunction } from "express";
-import { Prisma } from "../generated/prisma/client.js";
+import type { NextFunction, Request, Response } from "express";
 
-import passport from "../config/passportConfig.js";
-
-type User=Prisma.usersGetPayload<{}>;
+import passport from "@/config/passportConfig.js";
+import type { SafeUser } from "@/modules/auth/auth.service.js";
 
 const isAuthenticated = (req: Request, res: Response, next: NextFunction) => {
   return passport.authenticate(
     "jwt",
     { session: false },
-    (err: any, user: User, info: any) => {
+    (err: unknown, user: SafeUser | false) => {
       if (err) return next(err);
 
       if (!user) {
@@ -18,10 +16,11 @@ const isAuthenticated = (req: Request, res: Response, next: NextFunction) => {
         });
       }
 
-      req.user = user; 
+      req.user = user;
 
       next();
     },
   )(req, res, next);
 };
+
 export default isAuthenticated;

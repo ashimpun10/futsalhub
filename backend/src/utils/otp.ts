@@ -1,10 +1,6 @@
-import otpGenerator from "otp-generator";
- const generateOTP = () => {
-  return otpGenerator.generate(6, {
-    digits: true,
-    lowerCaseAlphabets: false,
-    upperCaseAlphabets: false,
-    specialChars: false,
-  });
-};
-export default generateOTP;
+import { randomInt } from "crypto";
+
+const generateOtp = (): string =>
+  randomInt(0, 1_000_000).toString().padStart(6, "0");
+
+export default generateOtp;

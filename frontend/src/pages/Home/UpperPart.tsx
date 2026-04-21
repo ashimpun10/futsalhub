@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import homeImage from "../../assets/images/home.webp";
+import homeImage from "@/assets/images/home.webp";
 export default function UpperPart(): ReactElement {
   return (
       <div className="flex flex-row  bg-gray-300 w-screen justify-around px-5 py-15 flex-wrap gap-10">

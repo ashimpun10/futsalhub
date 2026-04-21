@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { useState } from "react";
-import { axiosClient } from "../../lib/api";
+import { axiosClient } from "@/lib/api";
 
 interface LoginProps {
   onLogin: () => void;

@@ -2,9 +2,9 @@ import { useNavigate } from "react-router";
 import { useState } from "react";
 import type { ReactElement } from "react";
 import axios from "axios";
-import showPasswordIcon from "../../assets/images/icons/show.png";
-import hidePasswordIcon from "../../assets/images/icons/hide.png";
-import { axiosClient } from "../../lib/api";
+import showPasswordIcon from "@/assets/images/icons/show.png";
+import hidePasswordIcon from "@/assets/images/icons/hide.png";
+import { axiosClient } from "@/lib/api";
 
 export default function SignUp(): ReactElement {
   const navigate = useNavigate();

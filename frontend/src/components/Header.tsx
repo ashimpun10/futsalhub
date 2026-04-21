@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from "react-router";
-import { axiosClient } from "../lib/api";
+import { axiosClient } from "@/lib/api";
 import "./Header.css";
 import { useEffect } from "react";
 

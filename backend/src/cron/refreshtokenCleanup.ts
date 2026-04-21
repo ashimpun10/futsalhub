@@ -1,20 +1,20 @@
 import nodeCron from "node-cron";
-import refreshTokenService from "../services/refreshTokenService.js";
+import { authService } from "@/modules/auth/auth.service.js";
 
 const refreshCleanupSchedule = nodeCron.schedule(
   "0 22 * * 3",
   async () => {
-    console.log("Running every Wednesday at 10 PM — Nepal time!");
+    console.log("Running every Wednesday at 10 PM NPT");
     try {
       const deleted: number =
-        await refreshTokenService.cleanupExpiredRevokedTokens();
+        await authService.cleanupExpiredTokens();
       console.log(
-        "Cleanup of expired and revoked tokens completed successfully. and deleted count is ",
+        "Expired refresh-token cleanup completed; deleted count:",
         deleted,
       );
     } catch (error) {
       console.error(
-        "Error during cleanup of expired and revoked tokens:",
+        "Error during expired refresh-token cleanup:",
         error,
       );
     }
