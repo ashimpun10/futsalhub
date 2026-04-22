@@ -28,6 +28,7 @@ const BCRYPT_ROUNDS = 10;
 
 const sendOtpEmail = async (to: string, otp: string) => {
   try {
+    if (env.NODE_ENV === "development") console.log(`[dev] OTP for ${to}: ${otp}`);
     await mailer.sendMail({
       from: env.EMAIL_USER,
       to,

@@ -1,38 +1,34 @@
+import { Navigate, Route, Routes } from "react-router";
 
-import { useState } from 'react'
-import Header from './components/Header'
-import { Route, Routes } from 'react-router'
-import HomePage from './pages/Home/HomePage'
-import SignUp from './pages/SignUp/SignUp'
-import Login from './pages/LogIn/login'
-import LoginDashboard from './pages/LogIn/loginDashboard'
-import SignupDashboard from './pages/SignUp/signupDashboard'
-import VerifyOtp from './pages/SignUp/verifyOtp'
-import './App.css'
- 
+import Header from "@/components/layout/Header";
+import ProtectedRoute from "@/components/routing/ProtectedRoute";
+import AccountPage from "@/pages/account/AccountPage";
+import CourtsPage from "@/pages/courts/CourtsPage";
+import LoginPage from "@/pages/auth/LoginPage";
+import NotFoundPage from "@/pages/NotFoundPage";
+import OtpPage from "@/pages/auth/OtpPage";
+import SignupPage from "@/pages/auth/SignupPage";
 
-
-function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  function LoginTrue() {
-    setIsLoggedIn(true);
-  }
-  function LoginFalse() {
-    setIsLoggedIn(false);
-  }
+export default function App() {
   return (
-    <>
-      <Header LoggedIn={isLoggedIn} onLogin={LoginTrue} onLogout={LoginFalse} />
+    <div className="min-h-screen bg-stone-50 text-green-950">
+      <Header />
       <Routes>
-        <Route path="/" element={<HomePage />} />  
-        <Route path="/signup" element={<SignUp />} />
-        <Route path="/login" element={isLoggedIn?<LoginDashboard/>:<Login onLogin={LoginTrue} />} />
-        <Route path="/verify-otp" element={<VerifyOtp />} />
-        <Route path="/signupDashboard" element={<SignupDashboard/>}/>
+        <Route element={<CourtsPage />} path="/" />
+        <Route element={<CourtsPage />} path="/courts" />
+        <Route element={<SignupPage />} path="/signup" />
+        <Route element={<OtpPage />} path="/verify-otp" />
+        <Route element={<LoginPage />} path="/login" />
+        <Route element={<Navigate replace to="/login" />} path="/signupDashboard" />
+        <Route element={<ProtectedRoute />}>
+          <Route element={<AccountPage />} path="/dashboard" />
+          <Route element={<AccountPage />} path="/loginDashboard" />
+        </Route>
+        <Route element={<NotFoundPage />} path="*" />
       </Routes>
-      
-    </>
-  )
+      <footer className="border-t border-stone-200 px-5 py-6 text-center text-xs text-stone-500">
+        FutsalHub · Find a court. Play the game.
+      </footer>
+    </div>
+  );
 }
-
-export default App
