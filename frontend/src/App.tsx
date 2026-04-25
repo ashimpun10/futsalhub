@@ -3,7 +3,9 @@ import { Navigate, Route, Routes } from "react-router";
 import Header from "@/components/layout/Header";
 import ProtectedRoute from "@/components/routing/ProtectedRoute";
 import AccountPage from "@/pages/account/AccountPage";
+import CourtFormPage from "@/pages/courts/CourtFormPage";
 import CourtsPage from "@/pages/courts/CourtsPage";
+import MyCourtsPage from "@/pages/courts/MyCourtsPage";
 import LoginPage from "@/pages/auth/LoginPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import OtpPage from "@/pages/auth/OtpPage";
@@ -23,6 +25,9 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route element={<AccountPage />} path="/dashboard" />
           <Route element={<AccountPage />} path="/loginDashboard" />
+          <Route element={<MyCourtsPage />} path="/courts/mine" />
+          <Route element={<CourtFormPage />} path="/courts/new" />
+          <Route element={<CourtFormPage />} path="/courts/:id/edit" />
         </Route>
         <Route element={<NotFoundPage />} path="*" />
       </Routes>

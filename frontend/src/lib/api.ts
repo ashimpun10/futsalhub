@@ -68,7 +68,8 @@ export async function api<T>(
 ): Promise<T> {
   const headers = new Headers(options.headers);
   if (!headers.has("Accept")) headers.set("Accept", "application/json");
-  if (!headers.has("Content-Type")) {
+  // Let the browser set the multipart boundary for FormData bodies.
+  if (!headers.has("Content-Type") && !(options.body instanceof FormData)) {
     headers.set("Content-Type", "application/json");
   }
 

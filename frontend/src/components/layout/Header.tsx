@@ -22,6 +22,12 @@ export default function Header() {
             <>
               <NavLink
                 className="hidden text-sm font-semibold text-green-100 sm:inline"
+                to="/courts/mine"
+              >
+                My courts
+              </NavLink>
+              <NavLink
+                className="hidden text-sm font-semibold text-green-100 sm:inline"
                 to="/dashboard"
               >
                 Account

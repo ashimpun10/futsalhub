@@ -1,13 +1,4 @@
-import { useCourts } from "@/features/courts/hooks";
-import { API_URL } from "@/lib/api";
-
-function getCourtImageUrl(image: string): string {
-  if (image.startsWith("http://") || image.startsWith("https://")) {
-    return image;
-  }
-
-  return `${API_URL}/${image.replace(/^\/+/, "")}`;
-}
+import { getCourtImageUrl, useCourts } from "@/features/courts/hooks";
 
 export default function CourtsPage() {
   const { data: courts, isPending, error, refetch, isRefetching } = useCourts();
